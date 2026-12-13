@@ -1,0 +1,68 @@
+# Codex 全局规则
+
+`AGENTS.md` 用于设置 Codex 的个人工作规则。本页列出规则中引用的 Skill、插件和 MCP，以及在另一台机器上恢复配置的方法。[查看全局规则](AGENTS.md)
+
+## 启用全局规则
+
+1. 克隆本仓库或下载 `AGENTS.md`。当前仓库为私有，下载时需使用有访问权限的 GitHub 账号。
+2. 将文件放到 Codex 用户配置目录。默认是 `~/.codex/AGENTS.md`，Windows 对应 `%USERPROFILE%\.codex\AGENTS.md`。如果已设定 `CODEX_HOME`，使用该目录下的 `AGENTS.md`。已有全局规则时，先备份并合并需要保留的内容。
+3. 如果文件中的 `D:\Codex\.codex\skills\...` 与当前机器的路径不同，将文件中的路径引用改为实际安装的 `SKILL.md` 路径。打开新的 Codex 会话，确认全局规则已加载。[Codex 官方 AGENTS.md 指南](https://github.com/openai/codex/blob/main/docs/agents_md.md)
+
+## 安装 Skill
+
+手动安装时，将包含 `SKILL.md` 的完整 Skill 目录复制到 `~/.agents/skills/`。Windows 对应 `%USERPROFILE%\.agents\skills\`。仅在一个项目中使用时，将目录放到该项目的 `.agents/skills/`。保留目录内的脚本、模板和资源，安装后在新会话里用 `$` 搜索 Skill 名称。[Codex 官方 Skills 指南](https://github.com/openai/codex/blob/main/docs/skills.md)
+
+| Skill | 安装方式 | 来源 |
+| --- | --- | --- |
+| `graduate-paper-workflow` 及配套 Skill | 按项目 README 安装工作流入口和所需配套目录。项目提供 `anti-defensive-writing`、`nature-paper2ppt`、改编版 `ppt-master` 等 Skill。 | [GDZ123717/graduate-paper-workflow](https://github.com/GDZ123717/graduate-paper-workflow) |
+| `caveman` | 有 Node.js 时运行下方命令，仅安装 Skill。聊天中可用 `$caveman` 调用。 | [Caveman 的 Codex 安装说明](https://github.com/JuliusBrussee/caveman/blob/main/INSTALL.md#codex) |
+| `no-negative-echo` | 下载上游的 `no-negative-echo/` 目录并按手动步骤安装。 | [LB623/no-negative-echo](https://github.com/LB623/no-negative-echo) |
+| `planning-with-files` | 将上游的 `.agents/skills/planning-with-files/` 整个复制到技能目录。需要文件式规划时调用 `$planning-with-files`。 | [Codex 安装说明](https://github.com/OthmanAdi/planning-with-files/blob/master/docs/codex.md) |
+| 个人 `pdf` | 复制 OpenAI 仓库中的 `skills/.curated/pdf/`。需要渲染时准备 Poppler（`pdftoppm`），需要提取或生成 PDF 时按 Skill 安装相应的 Python 库。 | [OpenAI PDF Skill](https://github.com/openai/skills/tree/main/skills/.curated/pdf) |
+
+```powershell
+npx -y github:JuliusBrussee/caveman -- --only codex --no-hooks
+```
+
+## 安装插件
+
+Codex 桌面端可在 **Plugins** 中安装可用插件。对于提供 Codex 市场的第三方插件，可以用下面的 CLI 命令。安装后新开一个会话，在插件列表或 `$` 菜单中确认插件和 Skill 已出现。[Codex 官方插件文档](https://developers.openai.com/codex/plugins)
+
+| 插件 | 配置 | 来源 |
+| --- | --- | --- |
+| Ponytail | 安装 `ponytail`，用于编程任务。原规则使用已安装的 Ponytail 插件提供的 Skill。 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| ARS-Codex | 安装 `ars-codex`，在论文全流程或跨阶段任务中调用 `academic-research-suite`。 | [Imbad0202/academic-research-skills-codex](https://github.com/Imbad0202/academic-research-skills-codex) |
+| OpenAI 办公插件 | 在客户端查找 Documents、Presentations、Spreadsheets 和 Template Creator。Spreadsheets 包含 `excel-live-control`。实时 Excel 还需要在目标工作簿中打开并登录 ChatGPT for Excel 加载项，并确认 Codex 能访问工作簿。 | [OpenAI 插件入口](https://developers.openai.com/codex/plugins) |
+| GitHub | 如需让 Codex 读取或更新此仓库，在 Plugins 安装 GitHub，并连接有仓库访问权限的 GitHub 账号。 | [OpenAI GitHub 插件](https://github.com/openai/plugins/tree/main/plugins/github) |
+
+```powershell
+codex plugin marketplace add DietrichGebert/ponytail
+codex plugin add ponytail@ponytail
+codex plugin marketplace add Imbad0202/academic-research-skills-codex --ref main
+codex plugin add ars-codex@ars-codex
+```
+
+如果环境中已有同名插件，沿用现有安装。原规则按 `openai-primary-runtime`、`openai-primary-runtime-local` 的顺序选择同名办公 Skill。`openai-primary-runtime-local` 适用于已经配置该本地插件市场的环境。可运行 `codex plugin marketplace list` 检查当前可用的市场。PDF 任务优先加载上文的个人 `pdf` Skill。
+
+## 配置 MCP
+
+以下示例使用 Windows 原生 Codex。Word 和 PowerPoint 的实时功能需要同一台机器上安装相应的 Microsoft Office 桌面应用。安装 `uv` 后，确认终端能运行 `uvx`，再按需添加服务。[uv 安装指南](https://docs.astral.sh/uv/getting-started/installation/)
+
+| 服务 | 配置前准备 | 上游 |
+| --- | --- | --- |
+| `powerpoint` | 安装 Windows 桌面版 PowerPoint。使用改编版 `ppt-master` 新建演示文稿时，按论文工作流说明准备 `python-pptx`。 | [PowerPoint MCP 中文指南](https://github.com/Ayushmaniar/powerpoint-mcp/blob/main/README.zh-CN.md) |
+| `word-mcp-live` | 安装 Windows 桌面版 Word。测试实时读写前，先在 Word 中打开目标文档。 | [word-mcp-live](https://github.com/ykarapazar/word-mcp-live) |
+| `zotero-mcp` | 在 Zotero 的「工具 → 附加组件」中安装上游 Releases 的 `.xpi`。重启 Zotero，在插件设置中启用 MCP 服务。示例使用默认端口 `23120`，运行时保持 Zotero 打开。 | [Zotero MCP Plugin](https://github.com/cookjohn/zotero-mcp) |
+| `openhire` | 首次启动会下载公开职位索引。普通查询使用 `search_jobs`，订阅更新按全局规则处理。 | [OpenHire MCP](https://github.com/gzchenhao/openhire) |
+
+```powershell
+codex mcp add powerpoint -- cmd /c uvx powerpoint-mcp
+codex mcp add word-mcp-live -- uvx word-mcp-live
+codex mcp add zotero-mcp --url http://127.0.0.1:23120/mcp
+codex mcp add openhire -- uvx openhire@latest serve
+codex mcp list
+```
+
+`codex mcp add` 会保存到当前 Codex 用户配置。手动配置时，在同一配置目录的 `config.toml` 中使用 `[mcp_servers.<服务名>]`，命令型服务填 `command` 和 `args`，Zotero 填 `url`。已有同名服务时，先检查现有条目并按需更新，保留一份配置。[Codex 官方 MCP 文档](https://developers.openai.com/codex/mcp)
+
+完全退出并重开 Codex 后，可用只读任务测试连接。让 Word 或 PowerPoint 列出当前文档或演示文稿，用 Zotero 查一篇已知文献，用 OpenHire 查询一个岗位。CLI 列表用于确认服务已登记，工具返回结果用于确认服务能用。
