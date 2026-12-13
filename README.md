@@ -15,7 +15,7 @@
 
 ## 启用全局规则
 
-1. 克隆本仓库或下载 `AGENTS.md`。当前仓库为私有，下载时需使用有访问权限的 GitHub 账号。
+1. 克隆本仓库或下载 `AGENTS.md`。
 2. 将文件放到 Codex 用户配置目录。默认是 `~/.codex/AGENTS.md`，Windows 对应 `%USERPROFILE%\.codex\AGENTS.md`。如果已设定 `CODEX_HOME`，使用该目录下的 `AGENTS.md`。已有全局规则时，先备份并合并需要保留的内容。
 3. 如果文件中的 `D:\Codex\.codex\skills\...` 与当前机器的路径不同，将文件中的路径引用改为实际安装的 `SKILL.md` 路径。打开新的 Codex 会话，确认全局规则已加载。[Codex 官方 AGENTS.md 指南](https://github.com/openai/codex/blob/main/docs/agents_md.md)
 
