@@ -15,9 +15,22 @@
 
 ## 启用全局规则
 
-1. 克隆本仓库或下载 `AGENTS.md`。
+1. 下载本仓库，保留 `AGENTS.md` 和 `skills/` 目录。
 2. 将文件放到 Codex 用户配置目录。默认是 `~/.codex/AGENTS.md`，Windows 对应 `%USERPROFILE%\.codex\AGENTS.md`。如果已设定 `CODEX_HOME`，使用该目录下的 `AGENTS.md`。已有全局规则时，先备份并合并需要保留的内容。
-3. 如果文件中的 `D:\Codex\.codex\skills\...` 与当前机器的路径不同，将文件中的路径引用改为实际安装的 `SKILL.md` 路径。打开新的 Codex 会话，确认全局规则已加载。[Codex 官方 AGENTS.md 指南](https://github.com/openai/codex/blob/main/docs/agents_md.md)
+3. 将 [skills](skills) 下的三个目录完整复制到同一个技能目录，保留各自的 `references/`。如果已经从论文工作流安装了同一版本，复用现有目录。
+4. 如果文件中的 `D:\Codex\.codex\skills\...` 与当前机器的路径不同，将文件中的路径引用改为实际安装的 `SKILL.md` 路径。打开新的 Codex 会话，确认全局规则已加载。[Codex 官方 AGENTS.md 指南](https://github.com/openai/codex/blob/main/docs/agents_md.md)
+
+## 按任务加载专项规则
+
+全局规则保留日常表达、权限、工具选择和完成条件。遇到下列任务时，先读取对应 Skill 的入口，再读取与任务匹配的原文。
+
+| 任务 | 配套规则 |
+| --- | --- |
+| 评估选题与创新性，起草、润色或评审论文 | [research-principles](skills/research-principles/SKILL.md) |
+| 设计、跟进或验收实验，判断是否需要补充实验 | [research-experiments](skills/research-experiments/SKILL.md) |
+| 阅读文档、核对图表、设计或修改幻灯片 | [office-review](skills/office-review/SKILL.md) |
+
+安装后可以让 Codex 说明“建议补充实验前应先检查什么”，并列出读取的规则文件。应能定位到[实验设计与必要性评估](skills/research-experiments/references/experiment-design.md)，说明实验能为核心主张提供什么新证据。
 
 ## 安装 Skill
 
@@ -41,7 +54,7 @@ Codex 桌面端可在 **Plugins** 中安装可用插件。对于提供 Codex 市
 
 | 插件 | 配置 | 来源 |
 | --- | --- | --- |
-| Ponytail | 安装 `ponytail`，用于编程任务。原规则使用已安装的 Ponytail 插件提供的 Skill。 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| Ponytail | 安装 `ponytail`，用于编程任务。在满足全部明确需求和验收条件的前提下，优先选择简单实现。 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 | ARS-Codex | 安装 `ars-codex`，在论文全流程或跨阶段任务中调用 `academic-research-suite`。 | [Imbad0202/academic-research-skills-codex](https://github.com/Imbad0202/academic-research-skills-codex) |
 | OpenAI 办公插件 | 在客户端查找 Documents、Presentations、Spreadsheets 和 Template Creator。Spreadsheets 包含 `excel-live-control`。实时 Excel 还需要在目标工作簿中打开并登录 ChatGPT for Excel 加载项，并确认 Codex 能访问工作簿。 | [OpenAI 插件入口](https://developers.openai.com/codex/plugins) |
 | GitHub | 如需让 Codex 读取或更新此仓库，在 Plugins 安装 GitHub，并连接有仓库访问权限的 GitHub 账号。 | [OpenAI GitHub 插件](https://github.com/openai/plugins/tree/main/plugins/github) |
